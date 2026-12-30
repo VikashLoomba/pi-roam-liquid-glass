@@ -1,0 +1,15 @@
+{
+	"root": true,
+	"extends": ["@earendil-works/pi-roam/biome.plugin.json"],
+	"files": {
+		"includes": [
+			"*.json",
+			"scripts/**",
+			"plugins/**/*.ts",
+			"plugins/**/*.tsx",
+			"plugins/**/*.json",
+			"!plugins/liquid-glass/components",
+			"!plugins/liquid-glass/csp.ts"
+		]
+	}
+}

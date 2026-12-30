@@ -1,0 +1,8 @@
+{
+	"extends": "@earendil-works/pi-roam/tsconfig.plugin.json",
+	"compilerOptions": {
+		"module": "Preserve",
+		"moduleResolution": "Bundler"
+	},
+	"include": ["plugins/liquid-glass/*.ts", "plugins/liquid-glass/*.tsx", "plugins/liquid-glass/controls/*.tsx"]
+}

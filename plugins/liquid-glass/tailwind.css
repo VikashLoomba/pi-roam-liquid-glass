@@ -1,0 +1,500 @@
+/* The source of styles.css (`npm run build`): Tailwind v4 as the kit needs it, on Pi Roam's own design tokens. */
+/* build.mjs writes this line into styles.css again, UI SDK's layer first. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+/* Tailwind's preflight, only inside this plugin's controls: over the whole page it would reset Pi Roam's. Before the
+   utilities, which must win over it: the layers' order is that of their first rules. */
+@import "../../.build/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "./components";
+@source "./controls";
+
+/* The kit's dark look, as its own site switches it: <html data-theme>, which page.ts keeps on Pi Roam's Appearance. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Pi Roam's tokens under Tailwind names, so a control's `bg-*` and `text-*` follow the brand and Appearance. */
+@theme inline {
+	--color-canvas: var(--semantic-color-background-canvas);
+	--color-ink: var(--semantic-color-text-primary);
+	--color-ink-soft: var(--semantic-color-text-secondary);
+	--color-line: var(--semantic-color-border-secondary);
+	--color-accent: var(--semantic-color-background-fill-primary);
+	--color-accent-ink: var(--semantic-color-text-on-primary-fill);
+}
+
+/*
+ * The system's look on Pi Roam's own tokens, so everything Elanor draws follows: its font, its blue, its greys as
+ * shares of the ink, and one scale of corners. Three `:root`s, as the brand's dark tokens weigh two.
+ */
+:root:root:root {
+	--system-font: -apple-system, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+	--primitive-font-family-sans-serif: var(--system-font);
+	--primitive-font-family-serif: var(--system-font);
+	--primitive-font-family-mono: ui-monospace, "SF Mono", "Niphra Mono", Menlo, Consolas, monospace;
+	--semantic-font-family-ui: var(--system-font);
+	--semantic-font-family-prose: var(--system-font);
+
+	--ink: 0 0 0;
+	--system-blue: #0088ff;
+	--system-link: #0068da;
+	--semantic-color-background-canvas: #fff;
+	--semantic-color-background-surface: #fff;
+	--semantic-color-text-primary: rgb(var(--ink) / 0.85);
+	--semantic-color-text-secondary: rgb(var(--ink) / 0.6);
+	--semantic-color-icon-secondary: rgb(var(--ink) / 0.55);
+	--semantic-color-border-secondary: rgb(var(--ink) / 0.1);
+	--semantic-color-border-edge: rgb(var(--ink) / 0.06);
+	--semantic-color-background-fill-secondary: rgb(var(--ink) / 0.05);
+	--semantic-color-background-fill-secondary-hover: rgb(var(--ink) / 0.08);
+	--semantic-color-background-fill-ghost-hover: rgb(var(--ink) / 0.05);
+	--semantic-color-background-fill-ghost-active: rgb(var(--ink) / 0.1);
+	--semantic-color-background-fill-ghost-neutral-hover: rgb(var(--ink) / 0.05);
+	--semantic-color-background-fill-ghost-neutral-active: rgb(var(--ink) / 0.08);
+	--semantic-color-background-fill-primary: var(--system-blue);
+	--semantic-color-background-fill-primary-hover: color-mix(in srgb, var(--system-blue) 92%, black);
+	--semantic-color-background-fill-primary-active: color-mix(in srgb, var(--system-blue) 82%, black);
+	--semantic-color-background-fill-selected: var(--system-blue);
+	--semantic-color-text-link: var(--system-link);
+	--semantic-color-text-information: var(--system-link);
+	--semantic-color-icon-link: var(--system-link);
+	--semantic-color-icon-information: var(--system-blue);
+	--semantic-color-focus-ring: color-mix(in srgb, var(--system-blue) 60%, transparent);
+
+	/* Corners nest: a panel's are its rows' plus the space between them (10 + 8). */
+	--semantic-dimension-radius-small: 8px;
+	--semantic-dimension-radius-medium: 10px;
+	--semantic-dimension-radius-large: 18px;
+	--panel-gap: 8px;
+	--panel-radius: 18px;
+}
+
+:root:root:root[data-theme="dark"] {
+	--ink: 255 255 255;
+	--system-blue: #0091ff;
+	--system-link: #419cff;
+	--semantic-color-background-canvas: #1c1c1e;
+	--semantic-color-background-surface: #2c2c2e;
+	--semantic-color-text-secondary: rgb(var(--ink) / 0.6);
+	--semantic-color-background-fill-secondary: rgb(var(--ink) / 0.07);
+	--semantic-color-background-fill-secondary-hover: rgb(var(--ink) / 0.11);
+	--semantic-color-background-fill-ghost-neutral-active: rgb(var(--ink) / 0.12);
+}
+
+/* The Mac's text sizes, where a pointer is fine; a phone keeps Pi Roam's larger ones. */
+@media (pointer: fine) {
+	:root:root:root {
+		--semantic-typography-ui-primary-font-size: 0.875rem;
+		--semantic-typography-ui-primary-line-height: 1.25rem;
+		--semantic-typography-ui-label-font-size: 0.875rem;
+		--semantic-typography-ui-label-line-height: 1.25rem;
+		--semantic-typography-ui-secondary-font-size: 0.8125rem;
+		--semantic-typography-ui-secondary-line-height: 1.125rem;
+		--semantic-typography-prose-primary-font-size: 0.9375rem;
+		--semantic-typography-prose-primary-line-height: 1.5rem;
+	}
+}
+
+/* The window's top row: a Mac toolbar's height in a browser; a desktop shell gives its own. */
+:root [data-frame][data-bar="row"] {
+	--row-height: var(--titlebar-area-height, 3.25rem);
+
+	& > header[data-top-bar="row"] {
+		padding-block-start: var(--panel-gap);
+	}
+}
+
+/*
+ * What the glass in a dialog shows is the dialog. The kit paints what lies behind a glass and passes over a box without a
+ * height, as the ones Base UI puts dialogs and menus in are: it saw the page through them. Without a box they count.
+ */
+[data-base-ui-portal]:not([hidden]) {
+	display: contents;
+}
+
+/* What floats before its glass draws, and without WebGL2: the same material in CSS, as the kit's own fallbacks. */
+:is([data-coding-sidebar], [data-composer-field], [data-coding-here], [data-transcript-to-end] > button)[data-glass-host] {
+	@apply border border-solid border-line bg-canvas/70 backdrop-blur-md;
+}
+
+/* The sidebar: a panel of glass inset in the window. Its rows are plain, with the panel's corners less the inset. */
+@media (width >= 48rem) {
+	[data-coding-sidebar] {
+		--semantic-dimension-radius-small: 10px;
+		margin: var(--panel-gap);
+		margin-inline-end: 0;
+		border-radius: var(--panel-radius);
+		/* Its shadow falls on the page beside it. */
+		z-index: 4;
+	}
+
+	[data-coding-rail-actions] {
+		margin-block-start: 4px;
+	}
+
+	/* Search is a field in a Mac sidebar. */
+	[data-coding-sidebar] [data-command-menu-button] {
+		margin-block-start: 4px;
+		margin-block-end: 6px;
+		background: rgb(var(--ink) / 0.04);
+	}
+
+	[data-coding-splitter] {
+		z-index: 5;
+	}
+
+	[data-coding-splitter]:not(:hover, :focus-visible) {
+		background: transparent;
+	}
+}
+
+[data-coding-rail-foot] {
+	border-block-start-color: transparent;
+}
+
+/*
+ * The panes. The conversation is the window's content, edge to edge; every pane beside it is a panel like the
+ * sidebar, its band of tabs inside it. No line parts them.
+ */
+[data-pane-layout] {
+	--band: var(--tab-height, 2.25rem);
+}
+
+[data-pane-group] {
+	--band: var(--tab-height);
+}
+
+[data-title-row="up"] [data-top-band] > [data-pane-group] {
+	--band: var(--title-row-block-size);
+}
+
+[data-pane-divider]:not(:hover, :focus-visible) {
+	background: transparent;
+}
+
+[data-pane-layout] [data-pane-tabs] {
+	align-items: center;
+	background: transparent;
+	z-index: 2;
+
+	&::after {
+		content: none;
+	}
+
+	& [role="tablist"] {
+		@apply relative isolate gap-0.5;
+	}
+
+	& > :first-child {
+		margin-inline-start: 7px;
+	}
+
+	&[data-top-band][data-top-band] {
+		padding-block-start: var(--panel-gap);
+
+		& > * {
+			margin-block-end: 0;
+		}
+	}
+
+	/* The travelling lens swells past its row: the scroller cuts it only while tabs are cut. */
+	& :has(> [role="tablist"]):not([data-cut]) {
+		overflow: visible;
+	}
+}
+
+:has(> [data-pane-group]):not(:has([data-transcript])) {
+	position: relative;
+	isolation: isolate;
+
+	&::before {
+		@apply border border-solid border-line;
+		content: "";
+		position: absolute;
+		inset: 0 var(--panel-gap) var(--panel-gap) 0;
+		z-index: -1;
+		border-radius: var(--panel-radius);
+		background: var(--panel-fill);
+		box-shadow: var(--panel-shadow);
+	}
+
+	/* The top panel reaches up into the window's top row, its band's place, or keeps the gap to it. */
+	&[data-top-band]::before {
+		inset-block-start: calc(var(--panel-gap) - var(--title-row-block-size, 0px));
+	}
+
+	&[data-title-row]::before {
+		inset-block-start: var(--panel-gap);
+	}
+
+	[data-title-row="down"] &[data-top-band]::before {
+		inset-block-start: 0;
+	}
+
+	& > [data-pane-group] {
+		margin: 0 var(--panel-gap) var(--panel-gap) 0;
+	}
+
+	& [data-pane-body] {
+		border-end-start-radius: var(--panel-radius);
+		border-end-end-radius: var(--panel-radius);
+	}
+}
+
+/* A band that isn't up in the window's top row keeps the same room around its tabs inside its panel. */
+[data-share]:not([data-top-band]) > [data-pane-group],
+[data-title-row="down"] [data-pane-group] {
+	--band: 44px;
+
+	& > [data-pane-tabs] {
+		min-block-size: 44px;
+	}
+}
+
+/* Where a dragged tab would land: a panel's shape, in the system's blue. */
+[data-pane-group] [data-drop][data-drop] {
+	border-radius: var(--panel-radius);
+	background: color-mix(in srgb, var(--system-blue) 14%, transparent);
+	border-color: var(--system-blue);
+}
+
+:root {
+	--panel-fill: #fff;
+	--group-fill: #f6f6f7;
+	--menu-fill: rgb(250 250 251 / 0.8);
+	--panel-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+}
+
+[data-theme="dark"] {
+	--panel-fill: #2a2a2c;
+	--group-fill: #262628;
+	--menu-fill: rgb(50 50 53 / 0.8);
+	--panel-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* The conversation's band starts on its text. */
+[data-pane-group]:has(> [data-pane-body] [data-transcript]) > [data-pane-tabs] > :first-child {
+	margin-inline-start: 12px;
+}
+
+/*
+ * The conversation runs the window's whole height: under the tabs at the top and under the composer at the bottom,
+ * fading out at each edge (the system's scroll edge effect) in place of a bar and its line.
+ */
+[data-pane-group] > [data-pane-body]:has([data-transcript]) {
+	margin-block-start: calc(-1 * var(--band));
+}
+
+[data-attach-drop] :has([data-main-foot]) > [data-transcript] {
+	margin-block-end: calc(-1 * var(--dock-height, 0px));
+}
+
+[data-attach-drop] :has(> * > [data-main-foot]),
+[data-attach-drop] :has(> [data-main-foot]) {
+	position: relative;
+	z-index: 3;
+	pointer-events: none;
+
+	& [data-main-foot] > * {
+		pointer-events: auto;
+	}
+}
+
+[data-transcript] {
+	& [data-transcript-scroller] > [data-selectable] {
+		padding-block: calc(var(--band, 0px) + 28px) calc(var(--dock-height, 0px) + 16px);
+	}
+
+	& [class*="plain_list_fade"] {
+		block-size: calc(var(--band, 0px) + 28px);
+		mask-image: linear-gradient(#000 calc(100% - 36px), rgb(0 0 0 / 0.5) calc(100% - 18px), transparent);
+	}
+
+	& [data-transcript-to-end] > button {
+		border-radius: 999px;
+	}
+
+	& [class*="plain_list_actions"] {
+		padding-block-end: calc(var(--dock-height, 0px) + 8px);
+	}
+}
+
+/* The bottom edge: from just above the composer to solid behind the line under it. Pi Roam's own fade over Share goes. */
+[data-attach-drop] :has(> * > [data-main-foot])::before {
+	content: "";
+	position: absolute;
+	inset: -20px 0 0;
+	z-index: -1;
+	background: linear-gradient(
+		transparent,
+		color-mix(in srgb, var(--semantic-color-background-canvas) 60%, transparent) 45%,
+		var(--semantic-color-background-canvas) calc(100% - var(--dock-foot, 0px))
+	);
+	pointer-events: none;
+}
+
+[data-main-foot] :has(> [data-coding-here])::before {
+	content: none;
+}
+
+[data-coding-here][data-coding-here] {
+	min-inline-size: 32px;
+	min-block-size: 32px;
+	margin-inline-end: 0;
+	padding-inline: 7px;
+	justify-content: center;
+	border-radius: 999px;
+}
+
+/* Beside a panel the composer keeps the panels' own gap, and hangs out of the text as in a wide view. */
+@media (width >= 48rem) {
+	@container (inline-size <= 42rem) {
+		[data-coding-session] [class*="column_column"] {
+			--transcript-column-padding: 24px;
+			--transcript-composer-hang: 1;
+			--transcript-composer-hang-inset: 16px;
+		}
+	}
+}
+
+/* The composer: one body of glass, its corners its round buttons' plus the space around them (16 + 8). */
+[data-composer-field] {
+	--composer-radius: 24px;
+	--composer-padding: 7px;
+	--composer-prompt-padding: 6px 8px;
+}
+
+[data-composer-field] [data-icon-button] {
+	--icon-button-fill-hover: rgb(var(--ink) / 0.06);
+
+	&,
+	&::before {
+		border-radius: 999px;
+	}
+}
+
+/* Send is the one prominent control: the system's blue, and a plain grey while there is nothing to send. */
+[data-composer-send]:is(:disabled, [data-disabled]) {
+	opacity: 1;
+	color: rgb(var(--ink) / 0.3);
+
+	&::before {
+		background: rgb(var(--ink) / 0.07);
+		box-shadow: none;
+	}
+}
+
+[data-composer-send]:not(:disabled, [data-disabled], [data-composer-stop]) {
+	color: #fff;
+
+	&::before,
+	&:hover::before {
+		background: var(--system-blue);
+	}
+}
+
+/* What a person said, as Messages draws it. */
+[class*="message-module_bubble__"] {
+	border-radius: 18px;
+}
+
+/* Pi Roam's own menus: the same material in CSS, as they scroll and would cut a canvas off. Rows nest in their corners. */
+:is([class*="menu-module_popup__"], [class*="popover-module_popup__"], [class*="dropdown-module_popup__"]) {
+	@apply border border-solid border-line backdrop-blur-xl backdrop-saturate-150;
+	--semantic-dimension-radius-small: 8px;
+	padding: 5px;
+	border-radius: 13px;
+	background: var(--menu-fill);
+	box-shadow: 0 8px 32px rgb(0 0 0 / 0.16);
+}
+
+/* A settings section's rows are one rounded group, as in System Settings. */
+ul[class*="_rows_list"] {
+	padding-inline: 8px;
+	border-block-start: 0;
+	border-radius: 12px;
+	/* Opaque: the kit's glass reads from it whether it stands on light or dark. */
+	background: var(--group-fill);
+
+	& > li:last-child {
+		border-block-end: 0;
+	}
+}
+
+/* Home: no line under its bar, its tiles panels. */
+[data-frame] > header[data-top-bar="desktop"] {
+	border-block-end-color: transparent;
+}
+
+[data-home-tiles] {
+	--semantic-dimension-radius-medium: var(--panel-radius);
+}
+
+/* On a phone: the same shapes. A canvas reaches past its glass for the shadow: it must not widen the page there. */
+@media (width < 48rem) {
+	[data-attach-drop] :has(> * > [data-main-foot]),
+	[data-attach-drop] :has(> * > [data-coding-start-composer]) {
+		overflow-x: clip;
+	}
+
+	[data-frame] > header[data-title-bar] {
+		border-block-end-color: transparent;
+	}
+
+	[data-coding-strip][data-coding-strip] {
+		background: transparent;
+		padding-inline-start: 6px;
+
+		&::after {
+			content: none;
+		}
+
+		& [data-coding-chip] {
+			border: 0;
+			border-radius: 10px;
+			background: transparent;
+
+			&::before {
+				content: none;
+			}
+
+			&[data-active] {
+				background: rgb(var(--ink) / 0.09);
+			}
+		}
+
+		& [role="tab"] {
+			padding-inline: 12px;
+
+			&::before,
+			&::after {
+				border: 0;
+			}
+		}
+	}
+
+	[data-coding-drawer][data-coding-drawer] {
+		@apply border border-solid border-line backdrop-blur-2xl backdrop-saturate-150;
+		--semantic-dimension-radius-small: 12px;
+		inset-block: var(--panel-gap);
+		margin-inline-start: var(--panel-gap);
+		block-size: auto;
+		border-radius: 24px;
+		background: var(--menu-fill);
+		box-shadow: 0 16px 48px rgb(0 0 0 / 0.24);
+	}
+}
+
+/* Dialogs and sheets that stay Elanor's: panels too. */
+[class*="modal-module_popup__"] {
+	border-radius: 22px;
+	box-shadow: 0 24px 70px rgb(0 0 0 / 0.22);
+}
+
+/* The command menu, as Spotlight: over the page it searches, not in place of it. */
+[data-command-menu][data-command-menu] {
+	@apply border-line backdrop-blur-2xl backdrop-saturate-150;
+	border-radius: 22px;
+	background: var(--menu-fill);
+	box-shadow: 0 24px 70px rgb(0 0 0 / 0.28);
+}

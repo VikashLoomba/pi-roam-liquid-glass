@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "vikash.liquid-glass",
+	"version": "0.1.0",
+	"title": "Liquid Glass",
+	"description": "Pi Roam with a Mac and iOS Liquid Glass look: floating panels, glass tabs, switches, menus and alerts. Follows Appearance, light and dark.",
+	"icon": "auto_awesome"
+}
