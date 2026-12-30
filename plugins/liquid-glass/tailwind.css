@@ -29,8 +29,8 @@
  * How this file changes Pi Roam, in this order:
  * 1. its design tokens, for the whole page: what Elanor and every plugin draw with. A family (rest, hover, active) is
  *    set whole;
- * 2. the same tokens again within one part, found by what it is (`role`, `aside`, a submit button, Elanor's own
- *    `data-hierarchy`), so Pi Roam's rules still draw every state;
+ * 2. the same tokens again within one part, found by what it is (`role`, `aside`, a submit button) or by what its docs
+ *    name for this (Elanor's `data-icon-button`), so Pi Roam's rules still draw every state;
  * 3. the elements this plugin draws itself (`data-glass-*`).
  * Never a class name of Pi Roam's or Elanor's, and never a `background` over a control: it takes its hover away.
  */
@@ -137,10 +137,12 @@
 	}
 }
 
-/* What opens over the page: corners of its own, its contents' as before, so they nest. A menu shows what is behind it. */
+/* What opens over the page: the page shows through, and corners of its own, its contents' as before, so they nest. */
 :is([role="dialog"], [role="alertdialog"]) {
 	--semantic-dimension-radius-small: 20px;
 	--semantic-dimension-radius-medium: 20px;
+	--semantic-color-background-canvas: rgb(var(--canvas) / 0.75);
+	backdrop-filter: blur(30px) saturate(1.5);
 
 	& > * {
 		--semantic-dimension-radius-small: 8px;
@@ -172,9 +174,10 @@
 
 /*
  * What the glass in a dialog shows is the dialog. The kit paints what lies behind a glass and passes over a box without a
- * height, as the ones Base UI puts dialogs and menus in are: it saw the page through them. Without a box they count.
+ * height, as the ones that hold a dialog or a menu are, after the page's root in `body` (Elanor's docs, "Portals"): it saw
+ * the page through them. Without a box they count.
  */
-[data-base-ui-portal]:not([hidden]) {
+body > div ~ div:has([role="dialog"], [role="alertdialog"], [role="menu"]) {
 	display: contents;
 }
 
@@ -201,25 +204,30 @@ aside:has([data-glass-rail]) {
 	backdrop-filter: blur(24px) saturate(1.5);
 }
 
-/* A group of panes beside the window's content: a panel, its band of tabs inside it. */
-:has(> [data-glass-band="panel"]) {
-	margin: 0 var(--panel-gap) var(--panel-gap) 0;
-	border: 1px solid rgb(var(--ink) / 0.1);
-	border-radius: var(--panel-radius);
-	background: var(--panel-fill);
-	box-shadow: var(--panel-shadow);
-	overflow: clip;
+/* Search, a field as in a Mac's sidebar: what stands right before this plugin's mark in the rail's header. */
+:has(+ [data-glass-rail]) {
+	--semantic-color-background-fill-ghost: rgb(var(--ink) / 0.05);
+	margin-block: 4px 6px;
 }
 
+/*
+ * A band of tabs. Up in the window's top row it has clearances, which the layout writes on it then and only then: a
+ * length made with one is none without it (`--lift`), as Pi Roam's own CSS tells a browser from a shell.
+ */
 [data-glass-band] {
 	--app-region: drag;
+	--lift: calc(var(--title-row-block-size) + 0 * var(--band-clear-left));
+	--inset: min(var(--lift, 0px), var(--panel-gap));
 	display: flex;
 	flex: none;
 	align-items: center;
 	gap: 6px;
 	box-sizing: border-box;
-	block-size: 40px;
-	padding-inline: 7px;
+	block-size: var(--lift, 40px);
+	margin-block-start: calc(-1 * var(--lift, 0px));
+	padding-block-start: var(--inset);
+	padding-left: max(7px, var(--band-clear-left, 0px));
+	padding-right: max(7px, var(--band-clear-right, 0px));
 
 	& > * {
 		--app-region: initial;
@@ -228,27 +236,30 @@ aside:has([data-glass-rail]) {
 
 /* The content's tabs start on its text. */
 [data-glass-band="content"] {
-	padding-inline-start: 0;
+	padding-left: var(--band-clear-left, 0px);
 }
 
-/* Up in the window's top row (the layout's word): the panel begins there, and the content's band fills it. */
-[data-title-row="up"] {
-	& :has(> [data-glass-band="panel"][data-top-band]) {
-		margin-block-start: calc(var(--panel-gap) - var(--title-row-block-size, 0px));
-	}
+/* A group of panes beside the content is a panel, which its band draws behind it, up into the row with itself. */
+:has(> [data-glass-band="panel"]) {
+	position: relative;
+	isolation: isolate;
+	margin: 0 var(--panel-gap) var(--panel-gap) 0;
 
-	& [data-glass-band][data-top-band] {
-		block-size: calc(var(--title-row-block-size, 40px) - var(--panel-gap));
-		padding-left: max(7px, var(--band-clear-left, 0px));
-		padding-right: max(7px, var(--band-clear-right, 0px));
+	& > :last-child {
+		border-end-start-radius: var(--panel-radius);
+		border-end-end-radius: var(--panel-radius);
 	}
+}
 
-	& [data-glass-band="content"][data-top-band] {
-		block-size: var(--title-row-block-size, 40px);
-		margin-block-start: calc(-1 * var(--title-row-block-size, 0px));
-		padding-block-start: var(--panel-gap);
-		padding-left: var(--band-clear-left, 0px);
-	}
+[data-glass-band="panel"]::before {
+	content: "";
+	position: absolute;
+	inset: calc(var(--inset) - var(--lift, 0px)) 0 0;
+	z-index: -1;
+	border: 1px solid rgb(var(--ink) / 0.1);
+	border-radius: var(--panel-radius);
+	background: var(--panel-fill);
+	box-shadow: var(--panel-shadow);
 }
 
 /*

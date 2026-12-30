@@ -43,8 +43,9 @@ export function GlassTranscriptDock({ children }: TranscriptDockProps) {
 
 /**
  * Draws the dock up over the transcript, the element before it (a conversation's view puts the dock right after), and
- * keeps the dock's height free at the transcript's end through the length Pi Roam's list reads for it
- * (`--transcript-dock-overlap`), added to what the host asks for there itself (the line Share stands on).
+ * keeps the dock's height free at the transcript's end the way the coding app does for the line Share stands on: through
+ * the length the transcript's list reads for it (`--transcript-dock-overlap`), added to the host's own. Should the rows
+ * (`data-selectable`) not keep it, the dock stands below them, as Pi Roam's does: nothing is ever hidden behind it.
  */
 function useUnderlap(root: { readonly current: HTMLElement | null }): Watch {
 	const [listeners] = useState(() => new Set<() => void>());
@@ -57,16 +58,20 @@ function useUnderlap(root: { readonly current: HTMLElement | null }): Watch {
 		const view = dock?.parentElement;
 		if (!dock || !view) return;
 		let list: HTMLElement | undefined;
+		// Whether the rows keep the room asked for; `undefined` before there are any.
+		let kept: boolean | undefined;
 		const place = () => {
 			const before = dock.previousElementSibling;
 			if (before !== list) list?.style.removeProperty(OVERLAP);
 			list = before instanceof HTMLElement ? before : undefined;
 			const height = list === undefined ? 0 : dock.offsetHeight;
-			dock.style.marginBlockStart = `${-height}px`;
 			list?.style.setProperty(
 				OVERLAP,
 				`calc(${height}px + ${getComputedStyle(view).getPropertyValue(OVERLAP) || "0px"})`,
 			);
+			const rows = list?.querySelector("[data-selectable]");
+			kept = rows ? Number.parseFloat(getComputedStyle(rows).paddingBlockEnd) >= height : undefined;
+			dock.style.marginBlockStart = kept === false ? "0px" : `${-height}px`;
 		};
 		let frame = 0;
 		const move = () => {
@@ -78,7 +83,7 @@ function useUnderlap(root: { readonly current: HTMLElement | null }): Watch {
 		const resized = new ResizeObserver(place);
 		resized.observe(dock);
 		const changed = new MutationObserver((records) => {
-			if (records.some(({ target }) => target === view || dock.contains(target))) place();
+			if (kept === undefined || records.some(({ target }) => target === view || dock.contains(target))) place();
 			if (records.some(({ target }) => !dock.contains(target))) move();
 		});
 		changed.observe(view, { childList: true, subtree: true, characterData: true });

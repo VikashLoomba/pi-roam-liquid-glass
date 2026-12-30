@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1]
+
+- Search is a field in the sidebar again, and the page shows through the command menu and dialogs again.
+- The tabs' place in the window's top row, round buttons and dialogs go by what Pi Roam's and Elanor's docs name.
+- Should the transcript ever not keep room for the composer, the composer stands below it: no line is hidden behind it.
+
 ## [0.2.0]
 
 - Everything goes through Pi Roam's own extension points now: component tokens, a composer part, a rail section and

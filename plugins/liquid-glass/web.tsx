@@ -42,7 +42,7 @@ import "./styles.css";
 
 const REPLACES = { replaces: true } as const;
 
-/** Marks the rail's place (the sidebar, a phone's drawer) for the stylesheet, which makes it a panel. It draws nothing. */
+/** Says where the rail is (the sidebar, a phone's drawer), and which button is Search, for the stylesheet. Draws nothing. */
 const RailMark = () => <span data-glass-rail="" hidden />;
 
 export default defineFacet((host, self) => {
@@ -50,7 +50,8 @@ export default defineFacet((host, self) => {
 	const engines = holdEngines();
 	contribute(host, glassPlugin.id("page"), (page) => page.onLive((ctx) => servePage(engines, ctx)));
 	self.contribute(CodingRailSections, [
-		{ slot: "header", part: glassPlugin.id("rail"), order: 100, component: RailMark },
+		// Right after Search (2), before any other plugin's button below it (3).
+		{ slot: "header", part: glassPlugin.id("rail"), order: 2.5, component: RailMark },
 	]);
 	composerPart(self, { slot: "controls", part: glassPlugin.id("composer"), component: ComposerGlass });
 	self.contribute(Components, [

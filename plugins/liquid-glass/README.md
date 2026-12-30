@@ -18,16 +18,22 @@ Guidelines ask. Other plugins get the look wherever they use Pi Roam's own compo
 | `TranscriptColumn`, `TranscriptDock` | the composer standing over the transcript's end, which runs on beneath it |
 | `composerPart` (`controls`) | the composer's glass |
 | `TitleBarView`, `ComposerFooterView` | Pi Roam's own, with a piece moved or recoloured |
-| `CodingRailSections` (`header`) | nothing: a mark by which the stylesheet makes the rail's place a panel |
+| `CodingRailSections` (`header`) | nothing: a mark right after Search, by which the stylesheet makes the rail's place a panel and Search a field |
 
 The components are [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass)'s.
 
-## Not yet an extension point
+## What the stylesheet goes by
 
-Three things have no documented name in Pi Roam 1.12. Each is used in one place, and says what happens without it:
+Never a class name of Pi Roam's or Elanor's, nor a test hook, but what their docs name:
 
-- `--transcript-dock-overlap` (`controls/dock.tsx`): the room the transcript keeps for what stands over its end. Without
-  it the last lines would end behind the composer.
-- `data-title-row="up"` (`tailwind.css`): whether the tabs stand in the window's top row. Without it they stand below it.
-- `data-icon-button`, `data-hierarchy` (Elanor) and `data-base-ui-portal` (Base UI): round floating buttons, and dialogs
-  the kit's glass can see. Without them the buttons are square and the glass shows the page.
+| | Named in |
+| --- | --- |
+| design tokens, `data-color-scheme`, popups at the end of `body` | Elanor, "Application setup" |
+| `data-icon-button`, `data-hierarchy` ("through which containers style it") | Elanor, "Icon button" |
+| `data-top-band`, `--band-clear-left`, `--band-clear-right`, `--title-row-block-size` | Pi Roam, `target-api.md` §21, `apps.md` |
+| `data-main-foot`, `data-selectable`, `--transcript-composer-hang` | Pi Roam, `page.md`, `sessions.md` |
+| Search's order in the rail's header (2) | Pi Roam, `apps.md`, "The rail's extension points" |
+
+One name is in Pi Roam's code only: `--transcript-dock-overlap`, by which its coding plugin asks the transcript for room
+at its end, and this one does too. `controls/dock.tsx` checks that the room is there, and else leaves the composer below
+the transcript, where Pi Roam puts it.
