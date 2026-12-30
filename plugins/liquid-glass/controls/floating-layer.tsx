@@ -25,6 +25,7 @@ export function FloatingLayer(): ReactNode {
 				const known = current.find((host) => host.element === element);
 				if (known !== undefined) return known;
 				element.dataset.glassHost = "";
+				element.dataset.glassFloat = "";
 				return { element, key: `glass-${++made}` };
 			});
 			if (found.length === current.length && found.every((host, at) => host === current[at])) return;
@@ -44,7 +45,10 @@ export function FloatingLayer(): ReactNode {
 		return () => {
 			stopUnderlap();
 			watch.disconnect();
-			for (const { element } of current) delete element.dataset.glassHost;
+			for (const { element } of current) {
+				delete element.dataset.glassHost;
+				delete element.dataset.glassFloat;
+			}
 		};
 	}, []);
 	return hosts.map(({ element, key }) =>

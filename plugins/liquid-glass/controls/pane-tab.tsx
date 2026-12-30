@@ -67,7 +67,7 @@ export function GlassPaneTab({ tab, index, tabs, actions }: PaneTabProps) {
 				}
 			>
 				<Tabs.Tab
-					className={`relative m-0 inline-flex h-full min-w-14 cursor-pointer touch-none items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] whitespace-nowrap outline-none select-none after:content-none focus-visible:ring-2 focus-visible:ring-accent [&_svg]:size-4 [&_svg]:shrink-0 ${alone ? "font-semibold text-ink" : active ? "font-medium text-ink" : "font-medium text-ink-soft hover:bg-ink/5 hover:text-ink"} ${closable ? "pr-7" : ""}`}
+					className={`relative m-0 inline-flex h-full min-w-14 cursor-pointer touch-none items-center justify-center gap-1.5 rounded-[10px] px-3 text-[13px] whitespace-nowrap outline-none select-none after:content-none focus-visible:ring-2 focus-visible:ring-accent [&_svg]:size-4 [&_svg]:shrink-0 ${alone ? "font-semibold text-ink" : active ? "font-medium text-ink" : "font-medium text-ink-soft hover:bg-hover hover:text-ink active:bg-press"} ${closable ? "pr-7" : ""}`}
 					onAuxClick={(event) => {
 						if (event.button === MIDDLE && closable) actions.close([pane]);
 					}}
@@ -115,7 +115,7 @@ export function GlassPaneTab({ tab, index, tabs, actions }: PaneTabProps) {
 				{closable ? (
 					<button
 						aria-label={`${t("closeTab")}: ${title}`}
-						className={`absolute right-1 z-20 inline-flex size-5 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-ink opacity-0 outline-none hover:bg-current/10 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent group-hover/tab:opacity-70 [&_svg]:size-4 pointer-coarse:opacity-70 ${active && !unseen ? "opacity-70" : ""}`}
+						className={`absolute right-1 z-20 inline-flex size-5 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-ink opacity-0 outline-none hover:bg-hover active:bg-press focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent group-hover/tab:opacity-70 [&_svg]:size-4 pointer-coarse:opacity-70 ${active && !unseen ? "opacity-70" : ""}`}
 						data-pane-close={pane}
 						onClick={() => actions.close([pane])}
 						type="button"

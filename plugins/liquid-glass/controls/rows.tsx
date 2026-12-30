@@ -100,7 +100,7 @@ export function GlassSwitchRow({
 				{...data}
 			>
 				<a
-					className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-md px-(--semantic-dimension-space-padding-small) py-1.5 text-ink no-underline hover:bg-fill/60"
+					className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-md px-(--semantic-dimension-space-padding-small) py-1.5 text-ink no-underline hover:bg-hover active:bg-press"
 					href={href}
 				>
 					{Icon === undefined ? null : (

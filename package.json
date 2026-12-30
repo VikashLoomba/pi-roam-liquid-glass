@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-liquid-glass",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Pi Roam with a Mac and iOS Liquid Glass look: floating panels, glass tabs, switches, menus and alerts. Follows Appearance, light and dark.",
 	"keywords": [
 		"pi-roam-plugin"

@@ -21,7 +21,15 @@
 	--color-line: var(--semantic-color-border-secondary);
 	--color-accent: var(--semantic-color-background-fill-primary);
 	--color-accent-ink: var(--semantic-color-text-on-primary-fill);
+	--color-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
+	--color-press: var(--semantic-color-background-fill-ghost-neutral-active);
 }
+
+/*
+ * How this file changes a control: through what Pi Roam's own rules read, its tokens and a component's variables
+ * (`--button-fill`, `--icon-button-fill`, each with its `-hover` and `-active`), and never by a `background` over them,
+ * which takes the hover and the press away. A token of a family (rest, hover, active) is set with all of its family.
+ */
 
 /*
  * The system's look on Pi Roam's own tokens, so everything Elanor draws follows: its font, its blue, its greys as
@@ -47,19 +55,35 @@
 	--semantic-color-border-edge: rgb(var(--ink) / 0.06);
 	--semantic-color-background-fill-secondary: rgb(var(--ink) / 0.05);
 	--semantic-color-background-fill-secondary-hover: rgb(var(--ink) / 0.08);
-	--semantic-color-background-fill-ghost-hover: rgb(var(--ink) / 0.05);
-	--semantic-color-background-fill-ghost-active: rgb(var(--ink) / 0.1);
-	--semantic-color-background-fill-ghost-neutral-hover: rgb(var(--ink) / 0.05);
-	--semantic-color-background-fill-ghost-neutral-active: rgb(var(--ink) / 0.08);
+	--semantic-color-background-fill-secondary-active: rgb(var(--ink) / 0.12);
+
+	/* Pi Roam's blue wherever it stands, each family whole. */
+	--blue-hover: color-mix(in srgb, var(--system-blue) 88%, black);
+	--blue-active: color-mix(in srgb, var(--system-blue) 76%, black);
 	--semantic-color-background-fill-primary: var(--system-blue);
-	--semantic-color-background-fill-primary-hover: color-mix(in srgb, var(--system-blue) 92%, black);
-	--semantic-color-background-fill-primary-active: color-mix(in srgb, var(--system-blue) 82%, black);
+	--semantic-color-background-fill-primary-hover: var(--blue-hover);
+	--semantic-color-background-fill-primary-active: var(--blue-active);
+	--semantic-color-background-fill-primary-information: var(--system-blue);
+	--semantic-color-background-fill-primary-information-hover: var(--blue-hover);
+	--semantic-color-background-fill-primary-information-active: var(--blue-active);
 	--semantic-color-background-fill-selected: var(--system-blue);
+	--semantic-color-background-fill-selected-hover: var(--blue-hover);
+	--semantic-color-background-fill-selected-active: var(--blue-active);
+	--semantic-color-background-fill-ghost-hover: color-mix(in srgb, var(--system-blue) 10%, transparent);
+	--semantic-color-background-fill-ghost-active: color-mix(in srgb, var(--system-blue) 18%, transparent);
+	--semantic-color-background-fill-ghost-information-hover: color-mix(in srgb, var(--system-blue) 10%, transparent);
+	--semantic-color-background-fill-ghost-information-active: color-mix(in srgb, var(--system-blue) 18%, transparent);
+	--semantic-color-background-fill-secondary-information: color-mix(in srgb, var(--system-blue) 12%, transparent);
+	--semantic-color-background-fill-secondary-information-hover: color-mix(in srgb, var(--system-blue) 18%, transparent);
+	--semantic-color-background-fill-secondary-information-active: color-mix(in srgb, var(--system-blue) 26%, transparent);
 	--semantic-color-text-link: var(--system-link);
 	--semantic-color-text-information: var(--system-link);
+	--semantic-color-text-on-secondary-fill-information: var(--system-link);
 	--semantic-color-icon-link: var(--system-link);
 	--semantic-color-icon-information: var(--system-blue);
-	--semantic-color-focus-ring: color-mix(in srgb, var(--system-blue) 60%, transparent);
+	--semantic-color-border-information: var(--system-blue);
+	--semantic-color-focus-ring: var(--system-blue);
+	--semantic-color-focus-halo: color-mix(in srgb, var(--system-blue) 45%, transparent);
 
 	/* Corners nest: a panel's are its rows' plus the space between them (10 + 8). */
 	--semantic-dimension-radius-small: 8px;
@@ -73,12 +97,14 @@
 	--ink: 255 255 255;
 	--system-blue: #0091ff;
 	--system-link: #419cff;
+	--blue-hover: color-mix(in srgb, var(--system-blue) 86%, white);
+	--blue-active: color-mix(in srgb, var(--system-blue) 72%, white);
 	--semantic-color-background-canvas: #1c1c1e;
 	--semantic-color-background-surface: #2c2c2e;
 	--semantic-color-text-secondary: rgb(var(--ink) / 0.6);
 	--semantic-color-background-fill-secondary: rgb(var(--ink) / 0.07);
 	--semantic-color-background-fill-secondary-hover: rgb(var(--ink) / 0.11);
-	--semantic-color-background-fill-ghost-neutral-active: rgb(var(--ink) / 0.12);
+	--semantic-color-background-fill-secondary-active: rgb(var(--ink) / 0.16);
 }
 
 /* The Mac's text sizes, where a pointer is fine; a phone keeps Pi Roam's larger ones. */
@@ -133,10 +159,10 @@
 	}
 
 	/* Search is a field in a Mac sidebar. */
-	[data-coding-sidebar] [data-command-menu-button] {
+	[data-coding-sidebar] [data-coding-rail-actions] [data-command-menu-button][data-command-menu-button] {
+		--button-fill: rgb(var(--ink) / 0.04);
 		margin-block-start: 4px;
 		margin-block-end: 6px;
-		background: rgb(var(--ink) / 0.04);
 	}
 
 	[data-coding-splitter] {
@@ -254,8 +280,7 @@
 /* Where a dragged tab would land: a panel's shape, in the system's blue. */
 [data-pane-group] [data-drop][data-drop] {
 	border-radius: var(--panel-radius);
-	background: color-mix(in srgb, var(--system-blue) 14%, transparent);
-	border-color: var(--system-blue);
+	background: var(--semantic-color-background-fill-ghost-information-active);
 }
 
 :root {
@@ -294,10 +319,11 @@
 	position: relative;
 	z-index: 3;
 	pointer-events: none;
+}
 
-	& [data-main-foot] > * {
-		pointer-events: auto;
-	}
+/* Of no weight: what Pi Roam lets presses through (the line Share stands on, over the list's own buttons) stays so. */
+:where([data-attach-drop] [data-main-foot] > *) {
+	pointer-events: auto;
 }
 
 [data-transcript] {
@@ -365,31 +391,69 @@
 }
 
 [data-composer-field] [data-icon-button] {
-	--icon-button-fill-hover: rgb(var(--ink) / 0.06);
-
 	&,
 	&::before {
 		border-radius: 999px;
 	}
 }
 
-/* Send is the one prominent control: the system's blue, and a plain grey while there is nothing to send. */
-[data-composer-send]:is(:disabled, [data-disabled]) {
-	opacity: 1;
-	color: rgb(var(--ink) / 0.3);
+/* Send is the one prominent control: filled, as a primary button is, and a plain grey while there is nothing to send. */
+[data-composer-field] [data-composer-send][data-icon-button] {
+	color: var(--semantic-color-icon-on-primary-fill);
 
 	&::before {
-		background: rgb(var(--ink) / 0.07);
-		box-shadow: none;
+		--icon-button-fill: var(--semantic-color-background-fill-primary);
+		--icon-button-fill-hover: var(--semantic-color-background-fill-primary-hover);
+		--icon-button-fill-active: var(--semantic-color-background-fill-primary-active);
+	}
+
+	&:is(:disabled, [data-disabled]) {
+		opacity: 1;
+		color: rgb(var(--ink) / 0.3);
+
+		&::before {
+			--icon-button-fill: var(--semantic-color-background-fill-secondary);
+		}
 	}
 }
 
-[data-composer-send]:not(:disabled, [data-disabled], [data-composer-stop]) {
-	color: #fff;
+/*
+ * What is glass and answers the pointer (Share, Scroll to the end, the composer's field). The kit clears its host's
+ * background, where Pi Roam draws hover and press: a layer of its own over the glass draws them, in Pi Roam's own state
+ * fills. A field is large, so its layer is fainter, and lies under its text.
+ */
+[data-glass-float] {
+	--state-fill: transparent;
 
-	&::before,
-	&:hover::before {
-		background: var(--system-blue);
+	&:is(button, a)::before,
+	&[data-composer-field]::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		inline-size: auto;
+		block-size: auto;
+		margin: 0;
+		border-radius: inherit;
+		background: var(--state-fill);
+		box-shadow: none;
+		pointer-events: none;
+		transition: background-color var(--semantic-transition-feedback);
+	}
+
+	&[data-composer-field]::after {
+		z-index: -1;
+		opacity: 0.4;
+	}
+
+	&:is(:active, [data-pressed]):not(:disabled, [data-disabled]) {
+		--state-fill: var(--semantic-color-background-fill-ghost-neutral-active);
+	}
+}
+
+@media (hover: hover) {
+	[data-glass-float]:hover:not(:active, [data-pressed], :disabled, [data-disabled]) {
+		--state-fill: var(--semantic-color-background-fill-ghost-neutral-hover);
 	}
 }
 
@@ -459,7 +523,7 @@ ul[class*="_rows_list"] {
 			}
 
 			&[data-active] {
-				background: rgb(var(--ink) / 0.09);
+				background: var(--semantic-color-background-fill-ghost-neutral-active);
 			}
 		}
 
