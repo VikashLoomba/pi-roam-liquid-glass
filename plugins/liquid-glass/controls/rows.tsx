@@ -17,6 +17,7 @@ import type {
 	CheckRowProps,
 	InputRowProps,
 	PickRowProps,
+	RowListProps,
 	SearchFieldProps,
 	SwitchRowProps,
 } from "@earendil-works/pi-roam/v1/web/kit";
@@ -351,5 +352,14 @@ export function GlassSearchField({
 				{...data}
 			/>
 		</div>
+	);
+}
+
+/** A settings group: its rows on one rounded card (their lines in tailwind.css, `data-glass-rows`). */
+export function GlassRowList({ children, data }: RowListProps) {
+	return (
+		<ul data-glass-rows="" {...data}>
+			{children}
+		</ul>
 	);
 }

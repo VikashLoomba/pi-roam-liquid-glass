@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0]
+
+- Everything goes through Pi Roam's own extension points now: component tokens, a composer part, a rail section and
+  the design tokens. No class name of Pi Roam's or Elanor's, no hover or press of the theme's own, nothing watched or
+  looked up across the page.
+- Tabs show which group of panes has the focus, and a phone's tabs are glass too.
+- Search is a plain row in the sidebar again, and the sidebar is a panel without the kit's glass.
+
 ## [0.1.1]
 
 - Scroll to the end works again: the line Share stands on no longer takes its presses.

@@ -4,6 +4,7 @@ import { glassPlugin } from "./plugin.ts";
 
 export const messages = glassPlugin.messages({
 	en: {
+		addView: "Add a view",
 		cancel: "Cancel",
 		clear: "Clear",
 		closeAll: "Close all",
@@ -11,10 +12,13 @@ export const messages = glassPlugin.messages({
 		closeRight: "Close to the right",
 		closeTab: "Close",
 		isNew: "New",
+		newThing: "New…",
 		noResults: "No results",
 		search: "Search",
+		tabs: "Tabs",
 	},
 	de: {
+		addView: "Ansicht hinzufügen",
 		cancel: "Abbrechen",
 		clear: "Leeren",
 		closeAll: "Alle schließen",
@@ -22,7 +26,9 @@ export const messages = glassPlugin.messages({
 		closeRight: "Rechts davon schließen",
 		closeTab: "Schließen",
 		isNew: "Neu",
+		newThing: "Neu…",
 		noResults: "Keine Treffer",
 		search: "Suchen",
+		tabs: "Tabs",
 	},
 });

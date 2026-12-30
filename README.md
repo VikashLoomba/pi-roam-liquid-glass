@@ -21,7 +21,6 @@ Roam's look back at once.
 
 ![Settings](screenshots/light-settings.png)
 ![The command menu](screenshots/dark-command-menu.png)
-![Split panes](screenshots/dark-split.png)
 ![A phone: the start screen, the drawer and a session](screenshots/phone.png)
 
 The screenshots use Inter in place of Apple's system font, which only Apple's devices have.
