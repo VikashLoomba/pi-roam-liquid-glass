@@ -185,13 +185,14 @@ body > div ~ div:has([role="dialog"], [role="alertdialog"], [role="menu"]) {
 aside:has([data-glass-rail]) {
 	--semantic-dimension-radius-small: 10px;
 	--semantic-color-border-secondary: transparent;
+	/* Under its glass (rail-foot.tsx), which reads light or dark from it, and in its place without WebGL2. */
+	--semantic-color-background-canvas: var(--sidebar-fill);
 	position: relative;
 	z-index: 4;
 	margin: var(--panel-gap);
 	padding-block-start: var(--panel-gap);
 	border: 1px solid rgb(var(--ink) / 0.1);
 	border-radius: var(--panel-radius);
-	background: var(--sidebar-fill);
 	box-shadow: var(--rim), var(--panel-shadow);
 }
 

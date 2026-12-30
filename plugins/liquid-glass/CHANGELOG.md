@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.2]
+
+- The sidebar is glass again, open and collapsed: its foot (`RailFootView`) holds it.
+
 ## [0.2.1]
 
 - Search is a field in the sidebar again, and the page shows through the command menu and dialogs again.
