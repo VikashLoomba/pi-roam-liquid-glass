@@ -15,8 +15,8 @@ import {
 	GlassDialogTitle,
 	GlassDialogTrigger,
 } from "../kit.js";
-import { messages } from "../messages.ts";
 import { onEscape, usePageMenu } from "./shared.tsx";
+import { codingMessages } from "./words.ts";
 
 /** A question's own sheet: it opens as it mounts, its place in the history Pi Roam's (`useDialog`: Back closes it). */
 export function GlassConfirmSheet({ onClose, title, text, act, onConfirm, children, data }: ConfirmSheetProps) {
@@ -82,7 +82,7 @@ function Question({
 	readonly children?: ReactNode;
 	readonly data: ConfirmSheetProps["data"];
 }) {
-	const { t } = useMessages(messages);
+	const { t } = useMessages(codingMessages);
 	const action = useAction();
 	// Closed while the act is out (Back can't wait: the history moved): its context is aborted, so the code after its
 	// call does nothing off-screen. Gone with its owner (the act removed what it was about) aborts nothing.

@@ -1,48 +1,15 @@
-// The texts of the replaced controls (the built-ins' own are private to their plugins).
+// The one word Pi Roam's own catalogs lack: a settings field's button that empties it, as the kit draws it. Everything
+// else the controls say is Pi Roam's (controls/words.ts).
 
 import { glassPlugin } from "./plugin.ts";
 
 export const messages = glassPlugin.messages({
-	en: {
-		addView: "Add a view",
-		cancel: "Cancel",
-		clear: "Clear",
-		closeAll: "Close all",
-		closeOthers: "Close others",
-		closeRight: "Close to the right",
-		closeTab: "Close",
-		collapseRail: "Collapse sidebar",
-		expandRail: "Expand sidebar",
-		hideThings: "Hide things",
-		home: "Home",
-		isNew: "New",
-		newThing: "New…",
-		noResults: "No results",
-		search: "Search",
-		settings: "Settings",
-		showAllThings: "Show all things",
-		showContent: "Show content",
-		tabs: "Tabs",
-	},
-	de: {
-		addView: "Ansicht hinzufügen",
-		cancel: "Abbrechen",
-		clear: "Leeren",
-		closeAll: "Alle schließen",
-		closeOthers: "Andere schließen",
-		closeRight: "Rechts davon schließen",
-		closeTab: "Schließen",
-		collapseRail: "Seitenleiste einklappen",
-		expandRail: "Seitenleiste ausklappen",
-		hideThings: "Dinge ausblenden",
-		home: "Start",
-		isNew: "Neu",
-		newThing: "Neu…",
-		noResults: "Keine Treffer",
-		search: "Suchen",
-		settings: "Einstellungen",
-		showAllThings: "Alle Dinge zeigen",
-		showContent: "Inhalte zeigen",
-		tabs: "Tabs",
-	},
+	en: { clear: "Clear" },
+	de: { clear: "Leeren" },
+	es: { clear: "Borrar" },
+	fr: { clear: "Effacer" },
+	ja: { clear: "クリア" },
+	ko: { clear: "지우기" },
+	"zh-Hans": { clear: "清除" },
+	"zh-Hant": { clear: "清除" },
 });

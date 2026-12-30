@@ -49,7 +49,7 @@ Reload open Pi Roam pages once after installing. Requires Pi Roam `1.12.0` or ne
 - On devices without Apple's system font, the device's own is used.
 - Without WebGL2, the glass is drawn in plain CSS.
 - It was tested in Chrome. Safari, Firefox and real phones have not been tried yet.
-- Its own few labels are in English and German.
+- It speaks Pi Roam's languages, in Pi Roam's own words.
 
 ## Development
 

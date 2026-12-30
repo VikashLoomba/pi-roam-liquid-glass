@@ -23,6 +23,7 @@
 	--color-accent-ink: var(--semantic-color-text-on-primary-fill);
 	--color-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
 	--color-press: var(--semantic-color-background-fill-ghost-neutral-active);
+	--color-group: color-mix(in srgb, rgb(var(--canvas)) 96%, rgb(var(--ink)));
 }
 
 /*
@@ -99,16 +100,20 @@
 	--panel-radius: 18px;
 	--panel-fill: #fff;
 	--panel-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
-	--sidebar-fill: #f5f5f6;
-	--rim: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 14px rgb(0 0 0 / 0.025);
+	--sidebar-fill: rgb(245 245 246);
+	--rim: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.9), inset 0 0 16px rgb(0 0 0 / 0.04);
+	--rim-edge: rgb(0 0 0 / 0.14);
+	--rim-light: transparent;
 	--semantic-shadow-popup: 0 12px 40px rgb(0 0 0 / 0.18);
 }
 
 :root:root:root[data-theme="dark"] {
 	--panel-fill: #2a2a2c;
 	--panel-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
-	--sidebar-fill: #333336;
-	--rim: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 14px rgb(255 255 255 / 0.05);
+	--sidebar-fill: rgb(55 55 58);
+	--rim: 0 0 transparent;
+	--rim-edge: rgb(255 255 255 / 0.2) rgb(255 255 255 / 0.03) rgb(255 255 255 / 0.13);
+	--rim-light: rgb(255 255 255 / 0.075);
 	--semantic-shadow-popup: 0 12px 40px rgb(0 0 0 / 0.5);
 	--ink: 255 255 255;
 	--system-blue: #0091ff;
@@ -181,19 +186,25 @@ body > div ~ div:has([role="dialog"], [role="alertdialog"], [role="menu"]) {
 	display: contents;
 }
 
-/* The rail's place: a panel inset in the window, its rows' corners the panel's less the space between them (10 + 8). */
+/*
+ * The rail's place: a panel inset in the window, its rows' corners the panel's less the space between them (10 + 8). The
+ * page behind it is one plain colour, which glass would show unchanged: so it is the kit's glass drawn in CSS, the light
+ * on its rim and the shade inside it as the kit draws them, and all that stands in it, its foot too, stays Pi Roam's.
+ */
 aside:has([data-glass-rail]) {
 	--semantic-dimension-radius-small: 10px;
 	--semantic-color-border-secondary: transparent;
-	/* Under its glass (rail-foot.tsx), which reads light or dark from it, and in its place without WebGL2. */
 	--semantic-color-background-canvas: var(--sidebar-fill);
 	position: relative;
 	z-index: 4;
 	margin: var(--panel-gap);
 	padding-block-start: var(--panel-gap);
-	border: 1px solid rgb(var(--ink) / 0.1);
+	border: 1px solid;
+	border-color: var(--rim-edge);
 	border-radius: var(--panel-radius);
-	box-shadow: var(--rim), var(--panel-shadow);
+	background-image:
+		linear-gradient(var(--rim-light), transparent 8px), linear-gradient(to top, var(--rim-light), transparent 8px);
+	box-shadow: var(--panel-shadow), var(--rim);
 }
 
 [role="dialog"]:has([data-glass-rail]) {
@@ -354,32 +365,5 @@ aside:has([data-glass-rail]) {
 @media (pointer: coarse) and (not (any-pointer: fine)) {
 	[data-glass-dock] [data-main-foot]:has([data-keyboard-up]:focus-within) {
 		padding-block-end: 0;
-	}
-}
-
-/* The scroll's soft edge: from just above the composer to solid behind the line under it. */
-[data-glass-edge] {
-	position: absolute;
-	inset: -20px 0 0;
-	z-index: -1;
-	background: linear-gradient(transparent, rgb(var(--canvas) / 0.6) 45%, rgb(var(--canvas)) calc(100% - 64px));
-	pointer-events: none;
-}
-
-/* A settings group, as in System Settings: a card, opaque, as the kit's glass reads light or dark from it. */
-[data-glass-rows] {
-	display: flex;
-	flex-direction: column;
-	align-self: stretch;
-	inline-size: 100%;
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0 8px;
-	border-radius: 12px;
-	background: color-mix(in srgb, rgb(var(--canvas)) 96%, rgb(var(--ink)));
-	list-style: none;
-
-	& > :last-child {
-		border-block-end: 0;
 	}
 }

@@ -17,7 +17,6 @@ Guidelines ask. Other plugins get the look wherever they use Pi Roam's own compo
 | `PaneTabBar`, `PaneTab`, `SessionStripView` | the tabs over panes and on a phone: glass on the tab in use, `GlassLens` travelling between tabs |
 | `TranscriptColumn`, `TranscriptDock` | the composer standing over the transcript's end, which runs on beneath it |
 | `composerPart` (`controls`) | the composer's glass |
-| `RailFootView` | the foot with the same controls, and the sidebar's glass, which stands on the sidebar as the foot does |
 | `TitleBarView`, `ComposerFooterView` | Pi Roam's own, with a piece moved or recoloured |
 | `CodingRailSections` (`header`) | nothing: a mark right after Search, by which the stylesheet makes the rail's place a panel and Search a field |
 

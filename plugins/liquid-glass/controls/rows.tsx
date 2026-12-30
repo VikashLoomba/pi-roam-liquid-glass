@@ -41,6 +41,7 @@ import {
 } from "../kit.js";
 import { messages } from "../messages.ts";
 import { onEscape, Row, usePageMenu } from "./shared.tsx";
+import { codingMessages, commandsMessages } from "./words.ts";
 
 /** How long after a press without the asked value the control is put back (ms), once no write is out. */
 const REFUSED_AFTER = 1500;
@@ -171,12 +172,13 @@ export function GlassCheckRow({ label, description, checked, onChange, disabled 
 
 /** Choices that fit side by side at a row's end. */
 const SIDE_BY_SIDE = { count: 3, letters: 10 };
-/** More choices than this are searched, not read. */
-const MENU_MAX = 8;
+/** More choices than this are searched, not read: a select, which is taller than a row's other controls. */
+const MENU_MAX = 12;
 
 export function GlassPickRow(props: PickRowProps<string>) {
 	const { label, description, options, value, placeholder, onPick, data } = props;
-	const { t } = useMessages(messages);
+	const { t: coding } = useMessages(codingMessages);
+	const { t: command } = useMessages(commandsMessages);
 	const narrow = useNarrowViewport();
 	const chosen = options.find((option) => option.value === value);
 	const shown = chosen?.label ?? placeholder ?? "";
@@ -208,17 +210,17 @@ export function GlassPickRow(props: PickRowProps<string>) {
 				// biome-ignore lint/a11y/noStaticElementInteractions: it only hears the keys of the select inside it.
 				<div className="contents" onKeyDown={onEscape()} role="presentation">
 					<GlassSelect
-						// Its label is the row's: here for assistive technology only.
-						className={`${narrow ? "w-40" : "w-48"} shrink-0 [&_[data-slot=select-trigger]]:h-8 [&_[data-slot=select-trigger]]:pr-3 [&_[data-slot=select-trigger]]:pl-3.5 [&_[data-slot=select-trigger]]:text-[13px] [&>:first-child]:sr-only`}
-						empty={t("noResults")}
-						label={label}
+						className={`${narrow ? "w-44" : "w-56"} shrink-0 gap-0!`}
+						empty={command("nothingFound")}
+						// The row shows it: here for assistive technology only.
+						label={<span className="sr-only">{label}</span>}
 						onValueChange={(next) => {
 							if (next !== null) pick(next);
 						}}
 						options={[...options]}
 						placeholder={placeholder}
 						surface="frosted"
-						search={t("search")}
+						search={coding("search")}
 						value={chosen === undefined ? null : value}
 					/>
 				</div>
@@ -355,10 +357,13 @@ export function GlassSearchField({
 	);
 }
 
-/** A settings group: its rows on one rounded card (their lines in tailwind.css, `data-glass-rows`). */
+/** A settings group, as in System Settings: its rows on one rounded card. Opaque: the kit's glass reads light or dark from it. */
 export function GlassRowList({ children, data }: RowListProps) {
 	return (
-		<ul data-glass-rows="" {...data}>
+		<ul
+			className="m-0 flex w-full list-none flex-col self-stretch rounded-xl bg-group px-2 py-0 [&>:last-child]:border-b-0!"
+			{...data}
+		>
 			{children}
 		</ul>
 	);

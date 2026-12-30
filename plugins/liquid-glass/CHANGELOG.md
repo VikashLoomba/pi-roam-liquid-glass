@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3]
+
+- The sidebar's foot is Pi Roam's own again, so what Pi Roam adds there shows, in every language. The sidebar keeps the
+  look of glass, drawn in CSS: the page behind it is one plain colour, and the kit's guide asks for a plain panel there.
+- Tabs, pickers and confirmations say Pi Roam's own words, in all its languages.
+- A long list's select has the kit's own height, and up to twelve choices open as a menu.
+
 ## [0.2.2]
 
 - The sidebar is glass again, open and collapsed: its foot (`RailFootView`) holds it.

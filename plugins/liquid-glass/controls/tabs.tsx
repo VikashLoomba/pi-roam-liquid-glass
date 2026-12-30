@@ -26,7 +26,7 @@ import {
 } from "@earendil-works/pi-roam/v1/web/layout";
 import { Fragment, type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { GlassLayer, GlassLens } from "../kit.js";
-import { messages } from "../messages.ts";
+import { codingMessages, layoutMessages } from "./words.ts";
 
 type Tab = PaneTabMenuProps["tabs"][number];
 type Pane = Tab["pane"];
@@ -52,7 +52,7 @@ function closes(index: number, tabs: readonly Tab[]) {
  * closes) and is a panel, its band inside it; the content's own band lies on the window (tailwind.css).
  */
 export function GlassPaneTabBar({ band, tabs, focused, insertBefore, end, actions }: PaneTabBarProps) {
-	const { t } = useMessages(messages);
+	const { t } = useMessages(layoutMessages);
 	const active = tabs.find((tab) => tab.active);
 	const mark = <span aria-hidden className="h-5 w-0.5 shrink-0 self-center rounded-full bg-accent" />;
 	return (
@@ -92,7 +92,7 @@ const ROW =
 const MIDDLE = 1;
 
 export function GlassPaneTab({ tab, index, tabs, actions }: PaneTabProps) {
-	const { t } = useMessages(messages);
+	const { t } = useMessages(layoutMessages);
 	const popup = usePopup();
 	const button = useRef<HTMLButtonElement>(null);
 	const { pane, title, icon: Icon, closable, unseen, pending, active } = tab;
@@ -143,7 +143,7 @@ export function GlassPaneTab({ tab, index, tabs, actions }: PaneTabProps) {
 					<span className={`relative z-20 truncate ${pending ? "italic" : ""}`} data-pane-title="">
 						{title}
 					</span>
-					{unseen ? <span className="sr-only">, {t("isNew")}</span> : null}
+					{unseen ? <span className="sr-only">, {t("unseen")}</span> : null}
 				</Tabs.Tab>
 				{unseen ? (
 					<span
@@ -154,7 +154,7 @@ export function GlassPaneTab({ tab, index, tabs, actions }: PaneTabProps) {
 				) : null}
 				{closable ? (
 					<button
-						aria-label={`${t("closeTab")}: ${title}`}
+						aria-label={t("close", title)}
 						className={`absolute right-1 z-20 inline-flex size-5 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-ink opacity-0 outline-none hover:bg-hover active:bg-press focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-accent group-hover/tab:opacity-70 [&_svg]:size-4 pointer-coarse:opacity-70 ${active && !unseen ? "opacity-70" : ""}`}
 						data-pane-close={pane}
 						onClick={() => actions.close([pane])}
@@ -201,7 +201,7 @@ function TabGlass() {
 
 /** A session's tabs on a phone: every view, scrolling, "+" for what can be added, and the ⋯ Pi Roam's own. */
 export function GlassSessionStrip({ tabs }: { readonly tabs: SessionTabs }) {
-	const { t } = useMessages(messages);
+	const { t } = useMessages(layoutMessages);
 	const row = useRef<HTMLDivElement>(null);
 	const { views, shown } = tabs;
 	const more =
@@ -238,14 +238,14 @@ export function GlassSessionStrip({ tabs }: { readonly tabs: SessionTabs }) {
 							<span className={`relative z-20 truncate ${view.pending ? "italic" : ""}`}>{view.title}</span>
 							{view.unseen ? (
 								<>
-									<span className="sr-only">, {t("isNew")}</span>
+									<span className="sr-only">, {t("unseen")}</span>
 									<span aria-hidden className="relative z-20 size-1.5 rounded-full bg-accent" />
 								</>
 							) : null}
 						</Tabs.Tab>
 						{view.shown && view.closable ? (
 							<button
-								aria-label={`${t("closeTab")}: ${view.title}`}
+								aria-label={t("close", view.title)}
 								className="absolute right-0.5 z-20 inline-flex size-8 items-center justify-center rounded-full border-0 bg-transparent p-0 text-ink opacity-70 outline-none active:bg-press focus-visible:ring-2 focus-visible:ring-accent [&_svg]:size-4"
 								onClick={() => tabs.close([view.pane])}
 								type="button"
@@ -267,7 +267,7 @@ export function GlassSessionStrip({ tabs }: { readonly tabs: SessionTabs }) {
 
 /** "+": what the session can show besides, in a sheet. A new thing's own sheet opens once this one has ended. */
 function AddView({ tabs }: { readonly tabs: SessionTabs }): ReactNode {
-	const { t } = useMessages(messages);
+	const { t } = useMessages(codingMessages);
 	const iconOf = useKindIcon();
 	const [open, setOpen] = useState(false);
 	const making = useRef(false);

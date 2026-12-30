@@ -15,7 +15,7 @@ import {
 	SwitchRow,
 } from "@earendil-works/pi-roam/v1/web";
 import { TitleBarView } from "@earendil-works/pi-roam/v1/web/chrome";
-import { CodingRailSections, RailFootView, SessionStripView } from "@earendil-works/pi-roam/v1/web/coding";
+import { CodingRailSections, SessionStripView } from "@earendil-works/pi-roam/v1/web/coding";
 import { PaneTab, PaneTabBar } from "@earendil-works/pi-roam/v1/web/layout";
 import {
 	ComposerFooterView,
@@ -26,7 +26,6 @@ import {
 import { GlassComposerFooter, GlassTitleBar } from "./controls/bars.tsx";
 import { GlassConfirmPopover, GlassConfirmSheet } from "./controls/confirm.tsx";
 import { ComposerGlass, GlassTranscriptColumn, GlassTranscriptDock } from "./controls/dock.tsx";
-import { GlassRailFoot } from "./controls/rail-foot.tsx";
 import {
 	GlassCheckRow,
 	GlassInputRow,
@@ -64,7 +63,6 @@ export default defineFacet((host, self) => {
 		componentOf(RowList, GlassRowList, REPLACES),
 		componentOf(ConfirmSheet, GlassConfirmSheet, REPLACES),
 		componentOf(ConfirmPopover, GlassConfirmPopover, REPLACES),
-		componentOf(RailFootView, GlassRailFoot, REPLACES),
 		componentOf(PaneTabBar, GlassPaneTabBar, REPLACES),
 		componentOf(PaneTab, GlassPaneTab, REPLACES),
 		componentOf(SessionStripView, GlassSessionStrip, REPLACES),
